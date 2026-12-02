@@ -164,6 +164,10 @@ Exit codes: 0 success, 2 invalid config or usage (also `validate-inputs` failure
 
 - [examples/README.md](examples/README.md) for runnable scripts and config files
 
+## Tutorials
+
+Follow the eight [BioSieve tutorials](tutorials/README.md) for sequence and homology redundancy reduction, representation-aware comparison, dataset splitting, and leakage diagnostics. They use a shared ABP dataset and include setup instructions for MMseqs2.
+
 ## Citation
 
 If you use BioSieve in your research, please cite:
