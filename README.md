@@ -185,12 +185,12 @@ If you use BioSieve in your research, please cite:
 }
 ```
 
-To cite this exact release, use the version DOI [10.5281/zenodo.21930920](https://doi.org/10.5281/zenodo.21930920).
-Machine-readable metadata lives in [CITATION.cff](CITATION.cff).
+The DOI above always points to the latest version. To cite a specific release, use its version DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.21930919).
+Machine-readable metadata lives in [CITATION.cff](https://github.com/kren-ai-lab/biosieve/blob/main/CITATION.cff).
 
 ## License
 
-**MIT**. See [LICENSE](LICENSE).
+**MIT**. See [LICENSE](https://github.com/kren-ai-lab/biosieve/blob/main/LICENSE).
 
 ## Acknowledgements
 
