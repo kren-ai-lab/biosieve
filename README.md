@@ -10,9 +10,9 @@ BioSieve is a Python toolkit for preparing biological sequence datasets for mach
 
 It covers two main workflows:
 
-- **Redundancy reduction** — remove near-duplicate sequences before training using sequence, embedding, descriptor, or
+- **Redundancy reduction**: remove near-duplicate sequences before training using sequence, embedding, descriptor, or
   structural similarity
-- **Leakage-aware splitting** — partition datasets into train/val/test (or k-folds) with strategies that respect
+- **Leakage-aware splitting**: partition datasets into train/val/test (or k-folds) with strategies that respect
   biological structure (homology clusters, sequence distance, groups, time)
 
 ## Installation
@@ -39,7 +39,7 @@ to be available in `PATH`.
 > [!TIP]
 > You can install MMSeqs2 easily with [pixi](https://pixi.prefix.dev/latest/): `pixi global install -c bioconda -c conda-forge mmseqs2`.
 
-## Quick Start
+## Quick start
 
 ### Redundancy reduction
 
@@ -150,7 +150,7 @@ All strategies also support k-fold variants (`random_kfold`, `stratified_kfold`,
 
 ## Outputs
 
-Every run produces consistent artefacts:
+Each run writes these outputs:
 
 - Reduced or split tables, CSV or Parquet (by the output extension for `reduce`, by the input format for `split`), with the id column first
 - Mapping CSV (`removed_id`, `representative_id`, `cluster_id`, `score`) for reduction runs
@@ -160,7 +160,7 @@ Every run produces consistent artefacts:
 Exit codes: 0 success, 2 invalid config or usage (also `validate-inputs` failures), 3 runtime or data failure, 4 internal error.
 `homology_aware` runs MMseqs2 in a temporary directory unless `work_dir` is set; `keep_work: true` keeps it.
 
-## Learn More
+## Learn more
 
 - [examples/README.md](examples/README.md) for runnable scripts and config files
 
@@ -194,6 +194,6 @@ Machine-readable metadata lives in [CITATION.cff](CITATION.cff).
 
 ## Acknowledgements
 
-Built on top of scikit-learn, polars, NumPy, and optionally datasketch, FAISS, and MMseqs2.
+Built on scikit-learn, polars, NumPy, and optionally datasketch, FAISS, and MMseqs2.
 
 Developed by **KREN AI Lab** at Universidad de Magallanes, Chile.
