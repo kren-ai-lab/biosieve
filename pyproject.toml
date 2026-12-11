@@ -61,6 +61,16 @@ dev = [
     "ruff>=0.17.0,<0.18",
     "taskipy>=1.14.0,<2",
 ]
+tutorials = [
+    "ipykernel>=6.29",
+    "jupyterlab>=4.2",
+    "matplotlib>=3.9",
+    "nbmake>=1.5",
+    "pyarrow>=17",
+    "roxylib>=0.4.0",
+    "seaborn>=0.13",
+    "sylphy[embeddings,reductions]>=1.2.3",
+]
 
 [project.optional-dependencies]
 minhash = ["datasketch>=1.6.0,<3"]
@@ -94,6 +104,7 @@ ignore = ["COM812", "CPY001", "D203", "D213", "N802", "N803", "N806", "PLR0913",
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "PLC0415", "PLR2004", "S101"]
+"tutorials/*" = ["ANN", "B018", "C401", "D", "EM", "FBT003", "PERF401", "PIE810", "PLR2004", "S603", "T201", "TRY003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -103,9 +114,9 @@ markers = [
 addopts = "-q --tb=short"
 
 [tool.taskipy.tasks]
-sort-imports = "ruff check --fix --select I,F401 biosieve/ tests/"
-format = "task sort-imports && ruff format biosieve/ tests/ examples/"
-lint = "ruff check biosieve/ tests/"
+sort-imports = "ruff check --fix --select I,F401 biosieve/ tests/ tutorials/"
+format = "task sort-imports && ruff format biosieve/ tests/ examples/ tutorials/"
+lint = "ruff check biosieve/ tests/ tutorials/"
 lint-fix = "ruff check --fix biosieve/ tests/"
 test = "pytest -q"
 test-v = "pytest -v"

@@ -17,31 +17,29 @@ The shared antibacterial peptide (**ABP**) dataset remains fixed throughout the 
 
 ## Running these notebooks
 
-Use Python 3.11–3.14. From the repository root, install the local BioSieve package and notebook dependencies:
+Use Python 3.11–3.14. From the repository root, install BioSieve together with the tutorial dependencies (Jupyter, plotting, Roxy, Sylphy, nbmake) using [uv](https://docs.astral.sh/uv/):
 
 ```bash
-python -m pip install -e .
-python -m pip install jupyterlab ipykernel nbclient matplotlib seaborn pandas pyarrow
-python -m pip install "roxy @ git+https://github.com/kren-ai-lab/roxy.git"
-python -m pip install "sylphy[embeddings,reductions] @ git+https://github.com/kren-ai-lab/sylphy.git"
+uv sync --group tutorials --extra minhash
+cd tutorials
+uv run jupyter lab
 ```
 
-Notebooks 03–08 use Roxy and Sylphy. Sylphy's `embeddings` extra provides PyTorch and Transformers; its `reductions` extra provides UMAP, ClustPy, Numba, and llvmlite. Notebook 01 optionally uses `python -m pip install -e '.[minhash]'`. The BioSieve core requirements are NumPy, Polars, PyYAML, scikit-learn, and Typer, as declared in [pyproject.toml](../pyproject.toml). ESM2 model weights are downloaded on first use unless already cached.
+To execute all notebooks headlessly (this is what CI does), run from the repository root:
 
-Run Jupyter from the repository root or `tutorials/`. Each notebook finds the BioSieve repository by its `pyproject.toml` and package source. Outputs go to `tutorials/outputs/<notebook-name>/` and are ignored by Git. The first code cell reports the validated version (0.2.0), actual imported version, package location, and output path. Check that the imported path points to the BioSieve checkout you intend to use.
+```bash
+uv run pytest --nbmake tutorials/
+```
+
+Notebooks 03–08 use Roxy and Sylphy. Sylphy's `embeddings` extra provides PyTorch and Transformers; its `reductions` extra provides UMAP, ClustPy, Numba, and llvmlite. Notebook 01 optionally uses the `minhash` extra. The BioSieve core requirements are NumPy, Polars, PyYAML, scikit-learn, and Typer, as declared in [pyproject.toml](../pyproject.toml). ESM2 model weights are downloaded on first use unless already cached.
+
+Run the notebooks with `tutorials/` as the working directory; data and outputs are addressed relative to it. Outputs go to `tutorials/outputs/<notebook-name>/` and are ignored by Git. The first code cell reports the validated version (0.2.0) and the actually imported version.
 
 The source dataset contains 16,556 unique peptide sequences with 8,278 observations per class. The default `BIOSIEVE_TUTORIAL_SAMPLE_SIZE=320` selects 160 observations per class with a fixed seed, retaining IDs assigned from the full file. This makes repeated MMseqs2 and ESM2 comparisons practical; every notebook uses the same subset. Set `BIOSIEVE_TUTORIAL_SAMPLE_SIZE=0` for the original full configuration. The analyses, thresholds, models, and strategy order remain those of the source notebooks. The notebooks reuse ESM2 embeddings from `tutorials/outputs/shared/` only when the model, IDs, and sequences match exactly.
 
 ### MMseqs2
 
-Notebooks 02, 04, 07, and 08 require a real `mmseqs` executable. Install [MMseqs2](https://github.com/soedinglab/MMseqs2) in Linux or WSL (for example, `pixi global install -c bioconda -c conda-forge mmseqs2`) and verify `mmseqs version`. BioSieve discovers it with `shutil.which("mmseqs")`, so the executable's directory must be in `PATH` for the notebook kernel. On Windows, run these notebooks in a WSL/Linux Python kernel with a Linux MMseqs2 executable; a WSL binary cannot be invoked directly by a native Windows Python kernel. In WSL, for example:
-
-```bash
-export PATH="/home/diegfern/.cache/saber-tutorial-validation/mmseqs/bin:$PATH"
-mmseqs version
-```
-
-This path is a reusable local validation installation, if available. Otherwise install MMseqs2 in your own WSL/Linux environment.
+Notebooks 02, 04, 07, and 08 require a real `mmseqs` executable. Install [MMseqs2](https://github.com/soedinglab/MMseqs2) in Linux or WSL (for example, `pixi global install -c bioconda -c conda-forge mmseqs2`) and verify `mmseqs version`. BioSieve discovers it with `shutil.which("mmseqs")`, so the executable's directory must be in `PATH` for the notebook kernel. On Windows, run these notebooks in a WSL/Linux Python kernel with a Linux MMseqs2 executable; a WSL binary cannot be invoked directly by a native Windows Python kernel.
 
 ### Dataset provenance
 
