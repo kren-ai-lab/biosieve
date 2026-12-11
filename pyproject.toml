@@ -122,3 +122,6 @@ test = "pytest -q"
 test-v = "pytest -v"
 test-cov = "pytest --cov=biosieve --cov-report=html"
 pyrefly = "pyrefly check biosieve/ tests/"
+
+[tool.pyrefly]
+project-includes = ["biosieve", "tests"]
