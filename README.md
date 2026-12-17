@@ -1,10 +1,17 @@
-# BioSieve
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img alt="BioSieve" src="docs/logo-light.svg" width="400">
+</picture>
 
 [![PyPI](https://img.shields.io/pypi/v/biosieve?style=flat-square)](https://pypi.org/project/biosieve/)
 [![PyVersions](https://img.shields.io/pypi/pyversions/biosieve?style=flat-square)](https://github.com/kren-ai-lab/biosieve)
 [![Tests](https://img.shields.io/github/actions/workflow/status/kren-ai-lab/biosieve/tests.yml?style=flat-square)](https://github.com/kren-ai-lab/biosieve/actions/workflows/tests.yml)
 ![License](https://img.shields.io/github/license/kren-ai-lab/biosieve?style=flat-square)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21930919-blue?style=flat-square)](https://doi.org/10.5281/zenodo.21930919)
+
+</div>
 
 BioSieve is a Python toolkit for preparing biological sequence datasets for machine learning.
 
