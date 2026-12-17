@@ -89,3 +89,11 @@ marimo/_lsp/
 __marimo__/
 
 runs/
+
+# Tutorial-generated artifacts (the source dataset in tutorials/data/demo_ABP is tracked)
+tutorials/outputs/
+tutorials/data/generated/
+tutorials/**/.cache/
+tutorials/**/*_cluster.tsv
+tutorials/**/*_rep_seq.fasta
+tutorials/**/*_all_seqs.fasta
